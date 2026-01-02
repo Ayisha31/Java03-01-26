@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Daily Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .task {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        input, textarea {
+            margin: 5px;
+            padding: 8px;
+        }
+        .hidden {
+            display: none;
+        }
+        .highlight {
+            background-color: yellow;
+        }
+        #resizableDiv {
+            width: 200px;
+            height: 100px;
+            background-color: lightblue;
+            margin: 10px 0;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+        .menu {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .menu div {
+            padding: 10px;
+            background: #f0f0f0;
+            cursor: pointer;
+        }
+        .menu .active {
+            background: #007bff;
+            color: white;
+        }
+        .flex-container {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .flex-item {
+            padding: 20px;
+            background: #e0e0e0;
+            flex: 1;
+        }
+    </style>
+</head>
+<body style="background-color: rgb(113, 107, 226);">
+    <h1>JavaScript Daily Tasks</h1>
+
+    <!-- Task 1: Welcome message -->
+    <div class="task">
+        <h3>1. Welcome Message</h3>
+        <p id="welcomeMsg"></p>
+    </div>
+
+    <!-- Task 2: Change text color -->
+    <div class="task">
+        <h3>2. Change Text Color</h3>
+        <p id="colorText">This text will change color</p>
+        <button onclick="changeColor()">Change to Red</button>
+    </div>
+
+    <!-- Task 3: Clear input field -->
+    <div class="task">
+        <h3>3. Clear Input Field</h3>
+        <input type="text" id="clearInput" placeholder="Type something...">
+        <button onclick="clearInput()">Clear Input</button>
+    </div>
+
+    <!-- Task 4: Current year -->
+    <div class="task">
+        <h3>4. Current Year</h3>
+        <p>Current Year: <span id="currentYear"></span></p>
+    </div>
+
+    <!-- Task 5: Hide paragraph -->
+    <div class="task">
+        <h3>5. Hide Paragraph</h3>
+        <p id="para1">Paragraph 1 - I will stay visible</p>
+        <p id="para2">Paragraph 2 - I will be hidden</p>
+        <button onclick="hidePara()">Hide Second Paragraph</button>
+    </div>
+
+    <!-- Task 6: Increase div width -->
+    <div class="task">
+        <h3>6. Increase Div Width</h3>
+        <div id="resizableDiv"></div>
+        <button onclick="increaseWidth()">Increase Width</button>
+    </div>
+
+    <!-- Task 7: Character count -->
+    <div class="task">
+        <h3>7. Character Count</h3>
+        <textarea id="textArea" placeholder="Type here..."></textarea>
+        <p>Character Count: <span id="charCount">0</span></p>
+    </div>
+
+    <!-- Task 8: Form console log -->
+    <div class="task">
+        <h3>8. Form Values to Console</h3>
+        <form id="simpleForm">
+            <input type="text" placeholder="Name" name="name"><br>
+            <input type="email" placeholder="Email" name="email"><br>
+            <button type="button" onclick="logForm()">Print to Console</button>
+        </form>
+    </div>
+
+    <!-- Task 9: Background color toggle -->
+    <div class="task">
+        <h3>9. Toggle Background Color</h3>
+        <input type="checkbox" id="bgToggle" onchange="toggleBackground()">
+        <label for="bgToggle">Change background color</label>
+    </div>
+
+    <!-- Task 10: Text alignment -->
+    <div class="task">
+        <h3>10. Text Alignment</h3>
+        <p id="alignText">This text will change alignment</p>
+        <button onclick="alignText('left')">Left</button>
+        <button onclick="alignText('center')">Center</button>
+        <button onclick="alignText('right')">Right</button>
+    </div>
+
+    <!-- Task 11: Styled ordered list -->
+    <div class="task">
+        <h3>11. Styled Ordered List</h3>
+        <ol id="styledList">
+            <li>First item</li>
+            <li>Second item</li>
+            <li>Third item</li>
+        </ol>
+    </div>
+
+    <!-- Task 12: Input length -->
+    <div class="task">
+        <h3>12. Display Input Length</h3>
+        <input type="text" id="lengthInput" placeholder="Type something">
+        <button onclick="showLength()">Show Length</button>
+        <p id="lengthDisplay"></p>
+    </div>
+
+    <!-- Task 13: Password validation -->
+    <div class="task">
+        <h3>13. Password Field</h3>
+        <input type="password" id="password" placeholder="Enter password">
+        <p id="passwordMsg"></p>
+    </div>
+
+    <!-- Task 14: Enable input -->
+    <div class="task">
+        <h3>14. Enable Disabled Input</h3>
+        <input type="text" id="disabledInput" placeholder="I'm disabled" disabled>
+        <button onclick="enableInput()">Enable Input</button>
+    </div>
+
+    <!-- Task 15: Change font size -->
+    <div class="task">
+        <h3>15. Change Font Size</h3>
+        <p class="sizeText">Paragraph 1</p>
+        <p class="sizeText">Paragraph 2</p>
+        <p class="sizeText">Paragraph 3</p>
+        <button onclick="changeFontSize()">Increase Font Size</button>
+    </div>
+
+    <!-- Task 16: Today's date -->
+    <div class="task">
+        <h3>16. Today's Date</h3>
+        <p>Date: <span id="todayDate"></span></p>
+    </div>
+
+    <!-- Task 17: Toggle div color -->
+    <div class="task">
+        <h3>17. Toggle Div Color</h3>
+        <div id="colorDiv" style="width:100px;height:100px;background:#ddd;"></div>
+        <button onclick="toggleDivColor()">Toggle Color</button>
+    </div>
+
+    <!-- Task 18: Show input value -->
+    <div class="task">
+        <h3>18. Show Input Value</h3>
+        <input type="text" id="showValue" placeholder="Type something">
+        <p>Value: <span id="displayValue"></span></p>
+    </div>
+
+    <!-- Task 19: Table with borders -->
+    <div class="task">
+        <h3>19. Table with Borders</h3>
+        <table id="simpleTable">
+            <tr><th>Name</th><th>Age</th></tr>
+            <tr><td>John</td><td>25</td></tr>
+            <tr><td>Jane</td><td>30</td></tr>
+        </table>
+    </div>
+
+    <!-- Task 20: Mouse leave message -->
+    <div class="task">
+        <h3>20. Mouse Leave Message</h3>
+        <div id="mouseDiv" style="width:200px;height:100px;background:#eee;padding:20px;">
+            Move mouse out of this div
+        </div>
+        <p id="mouseMsg"></p>
+    </div>
+
+    <!-- Task 21: Alert before submit -->
+    <div class="task">
+        <h3>21. Alert Before Submit</h3>
+        <form onsubmit="return confirmSubmit()">
+            <input type="text" placeholder="Enter data" required>
+            <button type="submit">Submit with Alert</button>
+        </form>
+    </div>
+
+    <!-- Task 22: Underline text -->
+    <div class="task">
+        <h3>22. Underline Text</h3>
+        <p id="underlineText">This text will be underlined</p>
+        <button onclick="underlineText()">Underline</button>
+    </div>
+
+    <!-- Task 23: Word count -->
+    <div class="task">
+        <h3>23. Word Count</h3>
+        <textarea id="wordText" placeholder="Type words here"></textarea>
+        <p>Word Count: <span id="wordCount">0</span></p>
+    </div>
+
+    <!-- Task 24: Hide all paragraphs -->
+    <div class="task">
+        <h3>24. Hide All Paragraphs</h3>
+        <p>Paragraph 1</p>
+        <p>Paragraph 2</p>
+        <p>Paragraph 3</p>
+        <button onclick="hideAllParagraphs()">Hide All Paragraphs</button>
+        <button onclick="showAllParagraphs()">Show All Paragraphs</button>
+    </div>
+
+    <!-- Task 25: Key press message -->
+    <div class="task">
+        <h3>25. Key Press Message</h3>
+        <input type="text" id="keyInput" placeholder="Press any key">
+        <p id="keyMsg"></p>
+    </div>
+
+    <!-- Task 26: Form validation -->
+    <div class="task">
+        <h3>26. Form Validation</h3>
+        <form id="validateForm">
+            <input type="text" id="minInput" placeholder="Min 5 characters" minlength="5">
+            <button type="button" onclick="validateInput()">Validate</button>
+            <p id="validationMsg"></p>
+        </form>
+    </div>
+
+    <!-- Task 27: Reset all inputs -->
+    <div class="task">
+        <h3>27. Reset All Inputs</h3>
+        <input type="text" placeholder="Input 1">
+        <input type="text" placeholder="Input 2">
+        <input type="text" placeholder="Input 3">
+        <button onclick="resetInputs()">Reset All Inputs</button>
+    </div>
+
+    <!-- Task 28: Change button styles -->
+    <div class="task">
+        <h3>28. Change Button Styles</h3>
+        <button class="styleBtn">Button 1</button>
+        <button class="styleBtn">Button 2</button>
+        <button class="styleBtn">Button 3</button>
+        <button onclick="changeButtonStyles()">Change Button Styles</button>
+    </div>
+
+    <!-- Task 29: Dropdown menu -->
+    <div class="task">
+        <h3>29. Dropdown Menu</h3>
+        <select id="dropdown">
+            <option value="">Select an option</option>
+            <option value="option1">Option 1</option>
+            <option value="option2">Option 2</option>
+            <option value="option3">Option 3</option>
+        </select>
+        <p id="selectedValue"></p>
+    </div>
+
+    <!-- Task 30: Right-click message -->
+    <div class="task">
+        <h3>30. Right-click Message</h3>
+        <div style="width:200px;height:100px;background:#f0f0f0;padding:20px;">
+            Right-click here
+        </div>
+        <p id="rightClickMsg"></p>
+    </div>
+
+    <!-- Task 31: LocalStorage age -->
+    <div class="task">
+        <h3>31. LocalStorage Age</h3>
+        <input type="number" id="ageInput" placeholder="Enter your age">
+        <button onclick="saveAge()">Save Age</button>
+        <p>Stored Age: <span id="storedAge"></span></p>
+    </div>
+
+    <!-- Task 32: Letters only validation -->
+    <div class="task">
+        <h3>32. Letters Only Input</h3>
+        <input type="text" id="lettersOnly" placeholder="Letters only">
+        <p id="lettersMsg"></p>
+    </div>
+
+    <!-- Task 33: Toggle images -->
+    <div class="task">
+        <h3>33. Toggle Images</h3>
+        <img id="toggleImg" src="https://via.placeholder.com/100" width="100" height="100">
+        <button onclick="toggleImage()">Toggle Image</button>
+    </div>
+
+    <!-- Task 34: Navigation menu -->
+    <div class="task">
+        <h3>34. Navigation Menu</h3>
+        <div class="menu">
+            <div onclick="selectMenuItem(this)">Home</div>
+            <div onclick="selectMenuItem(this)">About</div>
+            <div onclick="selectMenuItem(this)">Contact</div>
+        </div>
+    </div>
+
+    <!-- Task 35: Character limit -->
+    <div class="task">
+        <h3>35. Textarea Character Limit</h3>
+        <textarea id="limitedText" maxlength="50" placeholder="Max 50 characters"></textarea>
+        <p>Characters left: <span id="charsLeft">50</span></p>
+    </div>
+
+    <!-- Task 36: Sum of two numbers -->
+    <div class="task">
+        <h3>36. Sum of Two Numbers</h3>
+        <input type="number" id="num1" placeholder="Number 1">
+        <input type="number" id="num2" placeholder="Number 2">
+        <button onclick="calculateSum()">Calculate Sum</button>
+        <p>Sum: <span id="sumResult"></span></p>
+    </div>
+
+    <!-- Task 37: Change font family -->
+    <div class="task">
+        <h3>37. Change Font Family</h3>
+        <p>This text will change font</p>
+        <button onclick="changeFontFamily()">Change Font</button>
+    </div>
+
+    <!-- Task 38: Email validation -->
+    <div class="task">
+        <h3>38. Email Validation</h3>
+        <input type="email" id="emailInput" placeholder="Enter email">
+        <button onclick="validateEmail()">Validate Email</button>
+        <p id="emailMsg"></p>
+    </div>
+
+    <!-- Task 39: Scroll to top -->
+    <div class="task">
+        <h3>39. Scroll to Top</h3>
+        <div style="height:200px;background:#f0f0f0;padding:20px;">
+            Scroll down and click the button
+        </div>
+        <button onclick="scrollToTop()">Scroll to Top</button>
+    </div>
+
+    <!-- Task 40: Live clock -->
+    <div class="task">
+        <h3>40. Live Clock</h3>
+        <p>Current Time: <span id="liveClock"></span></p>
+    </div>
+
+    <!-- Task 41: Prevent empty submit -->
+    <div class="task">
+        <h3>41. Prevent Empty Submit</h3>
+        <form id="preventForm" onsubmit="return preventEmptySubmit()">
+            <input type="text" id="requiredField" placeholder="Required field">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- Task 42: Hide/show table -->
+    <div class="task">
+        <h3>42. Hide/Show Table</h3>
+        <button onclick="toggleTable()">Toggle Table</button>
+        <table id="toggleTable">
+            <tr><td>Row 1</td><td>Data 1</td></tr>
+            <tr><td>Row 2</td><td>Data 2</td></tr>
+        </table>
+    </div>
+
+    <!-- Task 43: Window resize -->
+    <div class="task">
+        <h3>43. Window Resize Message</h3>
+        <p id="resizeMsg"></p>
+    </div>
+
+    <!-- Task 44: Convert to lowercase -->
+    <div class="task">
+        <h3>44. Convert to Lowercase</h3>
+        <input type="text" id="upperText" placeholder="Type in UPPERCASE">
+        <button onclick="convertToLower()">Convert to Lowercase</button>
+        <p id="lowerResult"></p>
+    </div>
+
+    <!-- Task 45: Change div height -->
+    <div class="task">
+        <h3>45. Change Div Height</h3>
+        <div id="heightDiv" style="width:100px;height:50px;background:#ddd;"></div>
+        <button onclick="increaseHeight()">Increase Height</button>
+    </div>
+
+    <!-- Task 46: Count input fields -->
+    <div class="task">
+        <h3>46. Count Input Fields</h3>
+        <input type="text" placeholder="Field 1">
+        <input type="text" placeholder="Field 2">
+        <input type="text" placeholder="Field 3">
+        <button onclick="countInputs()">Count Inputs</button>
+        <p id="inputCount"></p>
+    </div>
+
+    <!-- Task 47: Text selection -->
+    <div class="task">
+        <h3>47. Text Selection Message</h3>
+        <p id="selectText">Select some text in this paragraph</p>
+        <p id="selectionMsg"></p>
+    </div>
+
+    <!-- Task 48: Flexbox layout -->
+    <div class="task">
+        <h3>48. Flexbox Layout</h3>
+        <div class="flex-container">
+            <div class="flex-item">Item 1</div>
+            <div class="flex-item">Item 2</div>
+            <div class="flex-item">Item 3</div>
+        </div>
+    </div>
+
+    <!-- Task 49: Success message -->
+    <div class="task">
+        <h3>49. Form Success Message</h3>
+        <form id="successForm">
+            <input type="text" id="successInput" placeholder="Enter data">
+            <button type="button" onclick="showSuccess()">Validate and Show Success</button>
+        </form>
+        <p id="successMsg"></p>
+    </div>
+
+    <!-- Task 50: Change favicon -->
+    <div class="task">
+        <h3>50. Change Favicon</h3>
+        <button onclick="changeFavicon()">Change Favicon</button>
+    </div>
+
+    <script>
+        // Task 1: Welcome message
+        document.getElementById('welcomeMsg').textContent = 'Welcome to JavaScript Tasks!';
+
+        // Task 2: Change text color
+        function changeColor() {
+            document.getElementById('colorText').style.color = 'red';
+        }
+
+        // Task 3: Clear input field
+        function clearInput() {
+            document.getElementById('clearInput').value = '';
+        }
+
+        // Task 4: Current year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Task 5: Hide paragraph
+        function hidePara() {
+            document.getElementById('para2').classList.add('hidden');
+        }
+
+        // Task 6: Increase div width
+        let currentWidth = 200;
+        function increaseWidth() {
+            currentWidth += 50;
+            document.getElementById('resizableDiv').style.width = currentWidth + 'px';
+        }
+
+        // Task 7: Character count
+        document.getElementById('textArea').addEventListener('input', function() {
+            document.getElementById('charCount').textContent = this.value.length;
+        });
+
+        // Task 8: Form console log
+        function logForm() {
+            const name = document.querySelector('#simpleForm input[name="name"]').value;
+            const email = document.querySelector('#simpleForm input[name="email"]').value;
+            console.log('Form Data:', { name, email });
+        }
+
+        // Task 9: Background color toggle
+        function toggleBackground() {
+            if (document.getElementById('bgToggle').checked) {
+                document.body.style.backgroundColor = '#e0f7fa';
+            } else {
+                document.body.style.backgroundColor = '';
+            }
+        }
+
+        // Task 10: Text alignment
+        function alignText(alignment) {
+            document.getElementById('alignText').style.textAlign = alignment;
+        }
+
+        // Task 12: Display input length
+        function showLength() {
+            const length = document.getElementById('lengthInput').value.length;
+            document.getElementById('lengthDisplay').textContent = `Length: ${length}`;
+        }
+
+        // Task 13: Password validation
+        document.getElementById('password').addEventListener('input', function() {
+            const msg = this.value ? '' : 'Password cannot be empty';
+            document.getElementById('passwordMsg').textContent = msg;
+        });
+
+        // Task 14: Enable input
+        function enableInput() {
+            document.getElementById('disabledInput').disabled = false;
+        }
+
+        // Task 15: Change font size
+        function changeFontSize() {
+            const elements = document.querySelectorAll('.sizeText');
+            elements.forEach(el => el.style.fontSize = '20px');
+        }
+
+        // Task 16: Today's date
+        const today = new Date();
+        const formattedDate = `${String(today.getDate()).padStart(2, '0')}-${String(today.getMonth() + 1).padStart(2, '0')}-${today.getFullYear()}`;
+        document.getElementById('todayDate').textContent = formattedDate;
+
+        // Task 17: Toggle div color
+        let divColor = false;
+        function toggleDivColor() {
+            const div = document.getElementById('colorDiv');
+            div.style.backgroundColor = divColor ? '#ddd' : '#ffcccb';
+            divColor = !divColor;
+        }
+
+        // Task 18: Show input value
+        document.getElementById('showValue').addEventListener('input', function() {
+            document.getElementById('displayValue').textContent = this.value;
+        });
+
+        // Task 20: Mouse leave message
+        document.getElementById('mouseDiv').addEventListener('mouseleave', function() {
+            document.getElementById('mouseMsg').textContent = 'Mouse left the div!';
+        });
+
+        // Task 21: Alert before submit
+        function confirmSubmit() {
+            return confirm('Are you sure you want to submit?');
+        }
+
+        // Task 22: Underline text
+        function underlineText() {
+            document.getElementById('underlineText').style.textDecoration = 'underline';
+        }
+
+        // Task 23: Word count
+        document.getElementById('wordText').addEventListener('input', function() {
+            const words = this.value.trim().split(/\s+/).filter(word => word.length > 0);
+            document.getElementById('wordCount').textContent = words.length;
+        });
+
+        // Task 24: Hide all paragraphs
+        function hideAllParagraphs() {
+            const paragraphs = document.querySelectorAll('p');
+            paragraphs.forEach(p => p.style.display = 'none');
+        }
+        function showAllParagraphs() {
+            const paragraphs = document.querySelectorAll('p');
+            paragraphs.forEach(p => p.style.display = 'block');
+        }
+
+        // Task 25: Key press message
+        document.getElementById('keyInput').addEventListener('keydown', function() {
+            document.getElementById('keyMsg').textContent = 'Key was pressed!';
+        });
+
+        // Task 26: Form validation
+        function validateInput() {
+            const input = document.getElementById('minInput');
+            const msg = input.value.length >= 5 ? 'Valid' : 'Minimum 5 characters required';
+            document.getElementById('validationMsg').textContent = msg;
+        }
+
+        // Task 27: Reset all inputs
+        function resetInputs() {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => input.value = '');
+        }
+
+        // Task 28: Change button styles
+        function changeButtonStyles() {
+            const buttons = document.querySelectorAll('.styleBtn');
+            buttons.forEach(btn => {
+                btn.style.backgroundColor = '#007bff';
+                btn.style.color = 'white';
+                btn.style.border = 'none';
+                btn.style.padding = '10px 20px';
+            });
+        }
+
+        // Task 29: Dropdown menu
+        document.getElementById('dropdown').addEventListener('change', function() {
+            document.getElementById('selectedValue').textContent = `Selected: ${this.value}`;
+        });
+
+        // Task 30: Right-click message
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            document.getElementById('rightClickMsg').textContent = 'Right-click detected!';
+        });
+
+        // Task 31: LocalStorage age
+        // Load stored age on page load
+        const storedAge = localStorage.getItem('userAge');
+        if (storedAge) {
+            document.getElementById('storedAge').textContent = storedAge;
+        }
+        
+        function saveAge() {
+            const age = document.getElementById('ageInput').value;
+            if (age) {
+                localStorage.setItem('userAge', age);
+                document.getElementById('storedAge').textContent = age;
+            }
+        }
+
+        // Task 32: Letters only validation
+        document.getElementById('lettersOnly').addEventListener('input', function() {
+            const letters = /^[A-Za-z]+$/;
+            const msg = this.value.match(letters) ? 'Valid' : 'Letters only please';
+            document.getElementById('lettersMsg').textContent = msg;
+        });
+
+        // Task 33: Toggle images
+        let imageState = 1;
+        function toggleImage() {
+            const img = document.getElementById('toggleImg');
+            imageState = imageState === 1 ? 2 : 1;
+            img.src = imageState === 1 ? 
+                'https://via.placeholder.com/100' : 
+                'https://via.placeholder.com/100/0000FF/808080';
+        }
+
+        // Task 34: Navigation menu
+        function selectMenuItem(element) {
+            // Remove active class from all
+            document.querySelectorAll('.menu div').forEach(item => {
+                item.classList.remove('active');
+            });
+            // Add active to clicked
+            element.classList.add('active');
+        }
+
+        // Task 35: Character limit
+        document.getElementById('limitedText').addEventListener('input', function() {
+            const remaining = 50 - this.value.length;
+            document.getElementById('charsLeft').textContent = remaining;
+        });
+
+        // Task 36: Sum of two numbers
+        function calculateSum() {
+            const num1 = parseFloat(document.getElementById('num1').value) || 0;
+            const num2 = parseFloat(document.getElementById('num2').value) || 0;
+            document.getElementById('sumResult').textContent = num1 + num2;
+        }
+
+        // Task 37: Change font family
+        function changeFontFamily() {
+            document.body.style.fontFamily = 'Georgia, serif';
+        }
+
+        // Task 38: Email validation
+        function validateEmail() {
+            const email = document.getElementById('emailInput').value;
+            const msg = email ? 'Email entered' : 'Email is required';
+            document.getElementById('emailMsg').textContent = msg;
+        }
+
+        // Task 39: Scroll to top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Task 40: Live clock
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString();
+            document.getElementById('liveClock').textContent = time;
+        }
+        setInterval(updateClock, 1000);
+        updateClock(); // Initial call
+
+        // Task 41: Prevent empty submit
+        function preventEmptySubmit() {
+            const value = document.getElementById('requiredField').value;
+            if (!value) {
+                alert('Field cannot be empty');
+                return false;
+            }
+            return true;
+        }
+
+        // Task 42: Hide/show table
+        let tableVisible = true;
+        function toggleTable() {
+            const table = document.getElementById('toggleTable');
+            tableVisible = !tableVisible;
+            table.style.display = tableVisible ? 'table' : 'none';
+        }
+
+        // Task 43: Window resize
+        window.addEventListener('resize', function() {
+            document.getElementById('resizeMsg').textContent = 'Window was resized!';
+        });
+
+        // Task 44: Convert to lowercase
+        function convertToLower() {
+            const text = document.getElementById('upperText').value;
+            document.getElementById('lowerResult').textContent = text.toLowerCase();
+        }
+
+        // Task 45: Change div height
+        let currentHeight = 50;
+        function increaseHeight() {
+            currentHeight += 20;
+            document.getElementById('heightDiv').style.height = currentHeight + 'px';
+        }
+
+        // Task 46: Count input fields
+        function countInputs() {
+            const count = document.querySelectorAll('input').length;
+            document.getElementById('inputCount').textContent = `Total inputs: ${count}`;
+        }
+
+        // Task 47: Text selection
+        document.getElementById('selectText').addEventListener('mouseup', function() {
+            const selected = window.getSelection().toString();
+            if (selected) {
+                document.getElementById('selectionMsg').textContent = `You selected: "${selected}"`;
+            }
+        });
+
+        // Task 49: Success message
+        function showSuccess() {
+            const value = document.getElementById('successInput').value;
+            if (value) {
+                document.getElementById('successMsg').textContent = 'Success! Form is valid.';
+                document.getElementById('successMsg').style.color = 'green';
+            } else {
+                document.getElementById('successMsg').textContent = 'Please enter data first.';
+                document.getElementById('successMsg').style.color = 'red';
+            }
+        }
+
+        // Task 50: Change favicon
+        function changeFavicon() {
+            const link = document.createElement('link');
+            const oldLink = document.querySelector("link[rel*='icon']");
+            link.rel = 'icon';
+            link.href = 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/svgs/solid/code.svg';
+            link.type = 'image/svg+xml';
+            
+            if (oldLink) {
+                document.head.removeChild(oldLink);
+            }
+            document.head.appendChild(link);
+            alert('Favicon changed!');
+        }
+    </script>
+</body>
+</html>
